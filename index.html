@@ -13,6 +13,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..900&display=swap">
+<script>
+// Google Analytics de Bruno Marketing Lab. Sin publicidad, y se puede apagar desde la portada.
+(()=>{const ID='G-TTEDHLNQV5',K='imperio-sin-medir';let off=false;try{off=localStorage.getItem(K)==='1'}catch{}
+let eu=false;try{eu=/^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch{}
+let on=false;const puede=location.hostname==='brunoa-front.github.io'&&!eu;
+const prende=()=>{window['ga-disable-'+ID]=false;if(on)return;on=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());gtag('config',ID,{content_group:'El Imperio del Sur',allow_google_signals:false,allow_ad_personalization_signals:false});
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(s)};
+window.medir=(n,d)=>{if(on&&!off)gtag('event',n,d||{})};
+window.midiendo=v=>{if(v!==undefined){off=!v;try{off?localStorage.setItem(K,'1'):localStorage.removeItem(K)}catch{}window['ga-disable-'+ID]=off;if(!off&&puede)prende()}return puede?!off:null};
+if(puede&&!off)prende()})();
+</script>
 <style>
 :root{--ink:#141414;--papel:#fff;--gris:#5c5c5c;--linea:#d4d4d4;--mal:#c4161c}
 *{box-sizing:border-box;min-width:0}
@@ -32,7 +44,7 @@ h2:focus{outline:none}p{margin:0}[hidden]{display:none!important}
 .seis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;list-style:none;margin:10px 0 0;padding:0}.seis .esc{width:min(100%,53px);margin:0 auto 6px}.seis .t{height:6px}.seis b{display:block;text-align:center;font-size:15px;line-height:1.5}.seis .pr .t div{background:var(--mal)}.seis .pr b{color:var(--mal)}
 #casi{border-top:5px solid var(--ink);margin-top:24px;padding-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center}#casi>.esc{width:88px}#casi h3{margin:0 0 4px;font-size:clamp(22px,3.4vw,30px);line-height:1.12;font-weight:900;letter-spacing:-.01em}#casi p{font-size:19px;line-height:1.4}#casi .seis{grid-column:1/-1;margin-top:14px}
 @media(max-width:480px){#cabs{padding-inline:12px}.seis{gap:6px}#casi>.esc{width:70px}}
-#simg,#cer{grid-column:1/-1}#simg{background:var(--ink);color:#fff}#wa{background:var(--papel);color:var(--ink);border:2px solid var(--ink)}#cer{order:9}#wa{order:8}</style></head><body>
+#simg,#cer{grid-column:1/-1}#simg{background:var(--ink);color:#fff}#wa{background:var(--papel);color:var(--ink);border:2px solid var(--ink)}#cer{order:9}#wa{order:8}#mide{font-size:15px;color:var(--gris);margin:10px 0 0}#mide button{font:inherit;color:inherit;background:none;border:0;padding:4px 0;min-height:0;text-decoration:underline}</style></head><body>
 <style>
 #scene{display:block;width:100%;height:clamp(180px,38vh,400px);object-fit:cover;object-position:50% 100%;image-rendering:pixelated;background:#2f2260}
 #foto,#foto2{border:3px solid var(--ink)}
@@ -53,7 +65,7 @@ h2:focus{outline:none}p{margin:0}[hidden]{display:none!important}
 <div class="in"><h1>El Imperio del Sur</h1>
 <div id="cuer"><div id="foto"><canvas id="scene" width="480" height="270" role="img" aria-label="El rey frente al Palacio Municipal de Río Cuarto, rodeado por seis caballeros que quieren su corona, con escudos de EMOS, SAT, CECIS, EDECOM, Guardia Urbana y la Universidad"></canvas></div><div><p class="ba">Sé su rey por un día. Van a pasar cosas en Río Cuarto y todas las vas a tener que resolver vos. Cuidá la caja, el humor de los vecinos y las obras: si una llega a cero, se terminó el reinado.</p>
 <h2>¿Con qué color político asumís?</h2><div id="pts"></div></div>
-<p class="fine">Sátira. Los personajes son parodias y sus reacciones son inventadas. Los escudos también: no son los de las instituciones. Las frases célebres que citan los comentarios sí son reales. Las decisiones y sus consecuencias son inventadas. Algunos sucesos se inspiran en noticias reales de Río Cuarto y están marcados.</p></div></div>
+<p class="fine">Sátira. Los personajes son parodias y sus reacciones son inventadas. Los escudos también: no son los de las instituciones. Las frases célebres que citan los comentarios sí son reales. Las decisiones y sus consecuencias son inventadas. Algunos sucesos se inspiran en noticias reales de Río Cuarto y están marcados.</p><p id="mide" hidden></p></div></div>
 </section>
 
 <section id="game" hidden>
@@ -941,13 +953,15 @@ const lider=()=>S.c.reduce((b,v,i)=>v>S.c[b]?i:b,0);
 const seis=()=>{const l=lider(),p=S.i>0;return`<ul class="seis">${S.c.map((v,i)=>`<li class="${p&&i===l?'pr':''}">${img(i,CB[i][0])}<div class="t"><div style="width:${v}%"></div></div><b>${v}%</b></li>`).join('')}</ul>`};
 const frase=()=>{const l=lider(),v=S.c[l],q=CB[l][0];return !S.i?'Los seis quieren tu corona. Cada decisión le da o le quita poder a alguno.':v>=75?`<b>${q}</b> ya se está probando tu corona.`:v>=50?`<b>${q}</b> preguntó cuánto calzás de corona.`:`Por ahora, el que más quiere tu corona es <b>${q}</b>.`};
 const ganan=n=>`<div id="gan">${S.dc.map(([i,v])=>`<div>${img(i)}<span><b>${CB[i][0]}</b>${v>0?'gana':'pierde'} poder: ${v>0?'+':'−'}${Math.abs(v)}</span></div>`).join('')}</div>`;
+const pinM=()=>{const v=midiendo();$('mide').hidden=v===null;$('mide').innerHTML=(v?'Contamos visitas y jugadas con Google Analytics, sin tu nombre ni lo que escribas. ':'No estamos midiendo tu partida. ')+`<button type="button">${v?'No medir':'Volver a medir'}</button>`};
+$('mide').onclick=e=>{if(e.target.closest('button')){midiendo(!midiendo());pinM()}};pinM();
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const top=()=>K.reduce((b,k)=>S.x[k]>S.x[b]||(S.x[k]===S.x[b]&&k===S.p)?k:b,S.p);
 const pct=k=>Math.round(100*S.x[k]/K.reduce((s,j)=>s+S.x[j],0));
 
-function start(p){S={v:'game',p,m:[58,58,55],x:Object.fromEntries(K.map(k=>[k,k===p?3:0])),f:[],q:[],seen:[],i:0,res:null,d:[0,0,0],log:[],c:CB.map(()=>14+Math.floor(Math.random()*13)),dc:[]};next()}
+function start(p){medir('imperio_inicio',{partido:P[p].l});S={v:'game',p,m:[58,58,55],x:Object.fromEntries(K.map(k=>[k,k===p?3:0])),f:[],q:[],seen:[],i:0,res:null,d:[0,0,0],log:[],c:CB.map(()=>14+Math.floor(Math.random()*13)),dc:[]};next()}
 function next(){
- if(S.i>=LEN||S.m.some(v=>v<=0)){S.v='end';return draw(1)}
+ if(S.i>=LEN||S.m.some(v=>v<=0)){S.v='end';medir('imperio_final',{final:fin()[0],partido:P[S.p].l,partido_final:P[top()].l,caballero:CB[lider()][0],numero:S.i});return draw(1)}
  let id;
  if(S.m[0]<22&&!S.seen.includes('crisis'))id='crisis';
  else{const j=S.q.findIndex(q=>q[1]<=S.i);if(j>=0)id=S.q.splice(j,1)[0][0];
@@ -961,7 +975,7 @@ function choose(n){
  S.dc=PO[S.e][n].map(([i,v])=>{const a=S.c[i];S.c[i]=suma(a,v);return[i,S.c[i]-a]}).filter(x=>x[1]);
  const now=top(),me=P[S.p],ys=G[o[1][0]]||P[k].y,y=pick(ys.filter(t=>!(S.u||[]).includes(t)).concat(ys.every(t=>(S.u||[]).includes(t))?ys:[]));
  let s=k===S.p?'Bien '+me.l+' lo tuyo. ':now!==old&&now!==S.p?'Confirmado: ya sos más '+P[now].l+' que '+me.l+'. ':now!==old&&now===S.p?'Volviste a casa. ':pick(['Apa, te estás yendo para el lado '+P[k].l+'. ','Ojo, que eso no fue muy '+me.l+'. ','En tu partido ya te sacaron del grupo de WhatsApp. ','¿Asumiste como '+me.l+' o entendimos mal? ']);
- S.res={n,k,s:s+(o[6]||y)};if(!o[6])(S.u=S.u||[]).push(y);S.log.push(o[0]);draw(1)}
+ S.res={n,k,s:s+(o[6]||y)};if(!o[6])(S.u=S.u||[]).push(y);S.log.push(o[0]);medir('imperio_decision',{suceso:E[S.e].t,respuesta:o[0].slice(0,99),numero:S.i});draw(1)}
 
 function fin(){const m=S.m,t=top(),me=P[S.p],z=m.findIndex(v=>v<=0);
  if(z===0)return['Rematan el trono en Marketplace','"Escucho ofertas, no permuto", publicó el rey. La caja del Imperio quedó en cero y el comprador debe retirar por el palacio.'];
@@ -1026,11 +1040,12 @@ async function tapa(){
 let png=null;
 $('comp').onclick=async()=>{const im=$('timg'),av=$('tav');png=null;im.removeAttribute('src');av.textContent='Imprimiendo la tapa…';$('wa').href='https://wa.me/?text='+encodeURIComponent(resumen());$('dlg').showModal();
  try{const b=await tapa();im.src=await new Promise(r=>{const l=new FileReader();l.onload=()=>r(l.result);l.readAsDataURL(b)});png=b;av.textContent=''}catch{av.textContent='No se pudo armar la imagen. Cerrá y probá de nuevo.'}};
-$('cimg').onclick=async()=>{if(!png)return;try{await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);$('tav').textContent='Imagen copiada. Abrí el chat y pegala.'}catch{$('tav').textContent='Este navegador no deja copiarla. Mantené apretada la imagen, o hacé clic derecho, y elegí compartir o copiar.'}};
+$('cimg').onclick=async()=>{if(!png)return;try{await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);medir('imperio_compartir',{medio:'copiar imagen'});$('tav').textContent='Imagen copiada. Abrí el chat y pegala.'}catch{$('tav').textContent='Este navegador no deja copiarla. Mantené apretada la imagen, o hacé clic derecho, y elegí compartir o copiar.'}};
 const arch=b=>new File([b],'mi-tapa-imperial.png',{type:'image/png'});
-$('gimg').onclick=()=>{if(!png)return;const a=document.createElement('a');a.href=URL.createObjectURL(png);a.download='mi-tapa-imperial.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('tav').textContent='Imagen guardada. Adjuntala en el chat como una foto.'};
-$('simg').onclick=async()=>{if(!png)return;try{await navigator.share({files:[arch(png)],text:resumen()})}catch(e){if(e.name!=='AbortError')$('tav').textContent='No se pudo compartir. Guardá la imagen y mandala como una foto.'}};
+$('gimg').onclick=()=>{if(!png)return;const a=document.createElement('a');a.href=URL.createObjectURL(png);a.download='mi-tapa-imperial.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);medir('imperio_compartir',{medio:'guardar imagen'});$('tav').textContent='Imagen guardada. Adjuntala en el chat como una foto.'};
+$('simg').onclick=async()=>{if(!png)return;try{await navigator.share({files:[arch(png)],text:resumen()});medir('imperio_compartir',{medio:'menu del celular'})}catch(e){if(e.name!=='AbortError')$('tav').textContent='No se pudo compartir. Guardá la imagen y mandala como una foto.'}};
 try{$('simg').hidden=!navigator.canShare?.({files:[arch(new Blob(['x'],{type:'image/png'}))]})}catch{}
+$('wa').addEventListener('click',()=>medir('imperio_compartir',{medio:'whatsapp'}));
 $('cer').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 // Reporte por correo: la página arma el mensaje, el jugador lo manda desde su cuenta
 const COR='mktdeer@gmail.com',MOT=['No se entiende','No da gracia','Se ve mal o falla','Otra cosa'];let mot=0;
@@ -1043,8 +1058,8 @@ const abreR=()=>{mot=0;if(S.rk!==donde()){S.rk=donde();S.rt=''}$('rt').value=S.r
 document.addEventListener('click',e=>{if(e.target.closest?.('.rep'))abreR()});
 $('mo').onclick=e=>{const b=e.target.closest('button');if(!b)return;mot=+b.dataset.m;armaR();$('mo').children[mot].focus()};
 $('rt').oninput=()=>{S.rt=$('rt').value;armaR()};
-for(const i of['rm','rg'])$(i).onclick=()=>{armaR();$('rav').textContent='Falta que toques Enviar en tu correo. Si no se abrió, copiá el reporte.'};
-$('rc').onclick=async()=>{const x=armaR();try{await navigator.clipboard.writeText(x);$('rav').textContent='Copiado. Pegalo en un correo para '+COR+'.'}catch{$('rav').textContent='No se pudo copiar. Escribí a '+COR+'.'}};
+for(const i of['rm','rg'])$(i).onclick=()=>{armaR();medir('imperio_reporte',{motivo:MOT[mot],suceso:donde().slice(0,99)});$('rav').textContent='Falta que toques Enviar en tu correo. Si no se abrió, copiá el reporte.'};
+$('rc').onclick=async()=>{const x=armaR();try{await navigator.clipboard.writeText(x);medir('imperio_reporte',{motivo:MOT[mot],suceso:donde().slice(0,99)});$('rav').textContent='Copiado. Pegalo en un correo para '+COR+'.'}catch{$('rav').textContent='No se pudo copiar. Escribí a '+COR+'.'}};
 $('rx').onclick=()=>$('rdlg').close();$('rdlg').onclick=e=>{if(e.target===$('rdlg'))$('rdlg').close()};
 const boot=d=>{if(d?.v&&d.v!=='intro'&&!d.c){d.c=[20,20,20,20,20,20];d.dc=[]}if(d?.v&&(d.v==='intro'||P[d.p]&&(!d.res||P[d.res.k])))S=d;draw()};
 requestAnimationFrame(rel);boot();
