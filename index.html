@@ -44,6 +44,15 @@ h2:focus{outline:none}p{margin:0}[hidden]{display:none!important}
 .seis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;list-style:none;margin:10px 0 0;padding:0}.seis .esc{width:min(100%,53px);margin:0 auto 6px}.seis .t{height:6px}.seis b{display:block;text-align:center;font-size:15px;line-height:1.5}.seis .pr .t div{background:var(--mal)}.seis .pr b{color:var(--mal)}
 #casi{border-top:5px solid var(--ink);margin-top:24px;padding-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center}#casi>.esc{width:88px}#casi h3{margin:0 0 4px;font-size:clamp(22px,3.4vw,30px);line-height:1.12;font-weight:900;letter-spacing:-.01em}#casi p{font-size:19px;line-height:1.4}#casi .seis{grid-column:1/-1;margin-top:14px}
 @media(max-width:480px){#cabs{padding-inline:12px}.seis{gap:6px}#casi>.esc{width:70px}}
+
+#cab{position:fixed;inset:auto 0 0;z-index:30;pointer-events:none;display:flex;flex-direction:column;align-items:center;visibility:hidden}#cab.on{visibility:visible}
+#cab canvas{display:block;width:min(504px,84vw,62vh);height:auto;image-rendering:pixelated}
+#dice{position:relative;width:min(420px,calc(100vw - 32px));margin-bottom:14px;background:var(--papel);border:4px solid var(--ink);padding:12px 16px 14px;opacity:0;transform:translateY(16px) scale(.94);transition:opacity .16s,transform .22s cubic-bezier(.2,1.6,.4,1)}#dice.ya{opacity:1;transform:none}
+#dice::after{content:"";position:absolute;left:62%;top:100%;width:20px;height:12px;background:var(--ink);margin-top:3px;clip-path:polygon(0 0,100% 0,100% 34%,80% 34%,80% 67%,60% 67%,60% 100%,40% 100%,40% 67%,20% 67%,20% 34%,0 34%)}
+#dice p{margin:0;font-size:21px;line-height:1.25;font-weight:700}#dice div{display:flex;justify-content:space-between;gap:12px;font-size:17px;margin-top:8px}#dice .t{display:block;height:9px;margin-top:4px}#dice .t i{display:block;height:100%;background:var(--mal);transition:width .9s cubic-bezier(.3,1,.4,1)}
+@media(min-width:900px){#cab{left:auto;right:max(12px,calc(50vw - 720px));align-items:flex-end}#cab canvas{width:min(432px,56vh)}#dice{width:min(380px,56vh)}}
+@media(max-width:480px){#dice p{font-size:19px}}
+@media(prefers-reduced-motion:reduce){#dice,#dice .t i{transition:none}}
 #simg,#cer{grid-column:1/-1}#simg{background:var(--ink);color:#fff}#wa{background:var(--papel);color:var(--ink);border:2px solid var(--ink)}#cer{order:9}#wa{order:8}#mide{font-size:15px;color:var(--gris);margin:10px 0 0}#mide button{font:inherit;color:inherit;background:none;border:0;padding:4px 0;min-height:0;text-decoration:underline}</style></head><body>
 <style>
 #scene{display:block;width:100%;height:clamp(180px,38vh,400px);object-fit:cover;object-position:50% 100%;image-rendering:pixelated;background:#2f2260}
@@ -112,6 +121,7 @@ h2:focus{outline:none}p{margin:0}[hidden]{display:none!important}
 @media(max-width:560px){#cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="in"><article id="paper"></article><div class="acts"><button class="go" id="comp">Compartir mi tapa</button><button class="alt" id="again">Volver a gobernar</button></div><button class="rep">Mandar reporte</button></div>
+<div id="cab"><div id="dice" role="status"></div><canvas id="kv" width="216" height="196" aria-hidden="true"></canvas></div>
 <dialog id="dlg" class="dlg" aria-labelledby="dt"><div class="d"><h2 id="dt">Tu tapa del diario</h2><img id="timg" alt="Tapa de El Heraldo Imperial con tu resultado"><p id="tav" role="status"></p><div class="b"><button id="simg" hidden>Compartir imagen</button><button id="gimg">Guardar imagen</button><button id="cimg">Copiar imagen</button><button id="cer">Cerrar</button><a id="wa" target="_blank" rel="noopener">Mandar el texto y el link por WhatsApp</a></div></div></dialog>
 <dialog id="rdlg" class="dlg" aria-labelledby="rq"><div class="d"><h2 id="rq">Mandar reporte</h2><p id="rd"></p><div id="mo" role="group" aria-label="Motivo"></div><textarea id="rt" maxlength="900" aria-label="Contá qué pasó" placeholder="Contá qué pasó o qué cambiarías"></textarea><p id="rav" role="status"></p><div class="b"><a id="rm" target="_blank" rel="noopener">Abrir en mi correo</a><a id="rg" target="_blank" rel="noopener">Abrir en Gmail</a><button id="rc">Copiar reporte</button><button id="rx" style="grid-column:1/-1">Cerrar</button></div><small>Se manda desde tu correo a mktdeer@gmail.com. Quien lo recibe ve tu dirección.</small></div></dialog>
 </section>
@@ -953,6 +963,35 @@ const lider=()=>S.c.reduce((b,v,i)=>v>S.c[b]?i:b,0);
 const seis=()=>{const l=lider(),p=S.i>0;return`<ul class="seis">${S.c.map((v,i)=>`<li class="${p&&i===l?'pr':''}">${img(i,CB[i][0])}<div class="t"><div style="width:${v}%"></div></div><b>${v}%</b></li>`).join('')}</ul>`};
 const frase=()=>{const l=lider(),v=S.c[l],q=CB[l][0];return !S.i?'Los seis quieren tu corona. Cada decisión le da o le quita poder a alguno.':v>=75?`<b>${q}</b> ya se está probando tu corona.`:v>=50?`<b>${q}</b> preguntó cuánto calzás de corona.`:`Por ahora, el que más quiere tu corona es <b>${q}</b>.`};
 const ganan=n=>`<div id="gan">${S.dc.map(([i,v])=>`<div>${img(i)}<span><b>${CB[i][0]}</b>${v>0?'gana':'pierde'} poder: ${v>0?'+':'−'}${Math.abs(v)}</span></div>`).join('')}</div>`;
+// El caballero que gana poder sale al frente y te muestra cómo crece su castillo
+const HAB=[['Mi castillo crece. Y tu boleta también.','Gracias, rey. A mi casa nueva ya le puse tres medidores.','Sumé otra torre. El agua llega la semana que viene.','Una canilla más y la corona es mía.'],
+['Mi castillo crece. El próximo piso llega en cuarenta minutos.','Gracias, rey. Sumé una torre con parada propia.','Mi imperio avanza. Despacio, pero avanza.','Próxima parada: tu trono.'],
+['Mi castillo crece gracias a vos. Lo pago en doce cuotas.','Otra torre más. La segunda, a mitad de precio.','Gracias, rey. Mi casa ya abrió sucursal.','Tu corona ya la tengo en vidriera.'],
+['Mi castillo crece, y con todos los papeles al día.','Gracias, rey. Me habilité una torre yo solo.','Sumé un piso. El tuyo lo inspecciono mañana.','Tu trono no tiene habilitación. El mío sí.'],
+['Mi castillo crece. Le sumé una torre para la siesta.','Gracias, rey. Ya tengo más colchones que soldados.','Mi imperio avanza. Despertame cuando llegue.','Esta noche tomo el palacio. Si no me duermo.'],
+['Mi castillo crece. La torre nueva es un aula magna.','Gracias, rey. Esto va directo a las conclusiones.','Sumé un piso. Ya tiene centro de estudiantes.','La toma de tu trono ya tiene fecha de defensa.']];
+document.body.append($('cab'));
+const KW=216,KH=196,kc=$('kv').getContext('2d',{willReadFrequently:true}),DUR=5.2;let ka=null,kr=0;
+const torre=(x,y,h,q)=>{const w=78;h=Math.round(h);re(x-3,y-h-3,w+6,h+3,OL);re(x,y-h,w,h,'#bdb6d6');re(x,y-h,6,h,'#e4dff0');re(x+w-14,y-h,14,h,'#928cb4');
+ for(let j=0;j*11<h-4;j++)for(let i=0;i<4;i++)re(x+7+i*17+(j%2)*8,y-6-j*11,8,2,j%2&&i>2?'#6d6791':'#928cb4');
+ for(let j=0;30+j*34+26<h;j++)for(const X of[17,49]){re(x+X-2,y-60-j*34+2,14,19,OL);re(x+X,y-60-j*34+4,10,15,'#ffdc55')}
+ s(`M${x+27} ${y}V${y-20}Q${x+39} ${y-34} ${x+51} ${y-20}V${y}z`,'#4e4a72',3);
+ re(x-9,y-h-9,w+18,11,OL);re(x-6,y-h-6,w+12,6,q.c);for(let i=0;i<5;i++){re(x-9+i*20,y-h-21,16,14,OL);re(x-6+i*20,y-h-18,10,13,i<4?'#e4dff0':'#928cb4')}};
+const cabF=t=>{const{i,a,z}=ka,q=CAB[i],c=kc,k=Math.max(0,Math.min(1,(t-1)/.9)),u=k<1?Math.floor(k*6)/6:1,cre=k>0&&k<1,h=36+(a+(z-a)*u)*.95;
+ c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.clearRect(0,0,KW,KH);g=c;n=4;
+ let y=0;if(!quieto){const e=Math.min(1,t/.42);y=t<.42?(1-e)*KH*1.05:t<.6?-5*Math.sin((t-.42)/.18*Math.PI):0;if(t>DUR-.4)y=KH*1.1*((t-DUR+.4)/.4)**2}
+ c.translate(0,Math.round(y+4));const B=KH-6,sx=cre?Math.round(Math.sin(t*60)*1.4):0;
+ torre(14+sx,B,h,q);b(`M53 ${B-h-10}v-24`,OL,4);const fl=Math.sin(t*7)*2;s(`M54 ${B-h-35}q8 ${-3+fl} 22 ${2+fl}l-5 6 5 6q-14 ${1-fl} -22 0z`,q.c,2.4);
+ if(cre||k===1&&t<2.3)for(let j=0;j<7;j++){const d=((t*1.7+j*.31)%1);el(8+j*15+sx,B-h+4-d*14,4.5*(1-d)+1,3.6*(1-d)+1,j%2?'#ffffff':'#e4dff0',1.4)}
+ const sa=t>1&&t<2.6?Math.abs(Math.sin((t-1)*7.8))*13:0,X=146;
+ caballero(X/3,(B-sa)/3,q,1,t,i);escudo((X-5.4)/3,(B-sa-128)/3,q,t,i);
+ c.setTransform(1,0,0,1,0,0);const m=c.getImageData(0,0,KW,KH),D=m.data;for(let p=3;p<D.length;p+=4)D[p]=D[p]>120?255:0;c.putImageData(m,0,0);pixelar(c,KW,KH,2)};
+const chau=()=>{ka=null;cancelAnimationFrame(kr);$('cab').className='';$('dice').className=''};
+const aparece=()=>{chau();const m=S.dc.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1])[0];if(!m)return;const[i,v]=m,z=S.c[i],a=z-v,fr3=HAB[i],w=z>=65?fr3[3]:fr3[(S.h=(S.h||0)+1)%3];
+ $('dice').innerHTML=`<p>${w}</p><div><b>${CB[i][0]}</b><span>+${v} de poder</span></div><div class="t"><i style="width:${a}%"></i></div>`;
+ let t0=0,ul=0,di=0,cr=0;ka={i,a,z};const paso=ts=>{if(!ka)return;kr=requestAnimationFrame(paso);t0=t0||ts+350;const t=(ts-t0)/1000;if(t<0)return;$('cab').className='on';
+  if(!di&&t>.45){di=1;$('dice').className='ya'}if(!cr&&t>1){cr=1;$('dice').querySelector('i').style.width=z+'%'}if(di===1&&t>DUR-.45){di=2;$('dice').className=''}
+  if(t>=DUR)return chau();if(quieto&&ul)return;if(ts-ul<50)return;ul=ts;cabF(quieto?3:t)};kr=requestAnimationFrame(paso)};
 const pinM=()=>{const v=midiendo();$('mide').hidden=v===null;$('mide').innerHTML=(v?'Contamos visitas y jugadas con Google Analytics, sin tu nombre ni lo que escribas. ':'No estamos midiendo tu partida. ')+`<button type="button">${v?'No medir':'Volver a medir'}</button>`};
 $('mide').onclick=e=>{if(e.target.closest('button')){midiendo(!midiendo());pinM()}};pinM();
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -960,7 +999,7 @@ const top=()=>K.reduce((b,k)=>S.x[k]>S.x[b]||(S.x[k]===S.x[b]&&k===S.p)?k:b,S.p)
 const pct=k=>Math.round(100*S.x[k]/K.reduce((s,j)=>s+S.x[j],0));
 
 function start(p){medir('imperio_inicio',{partido:P[p].l});S={v:'game',p,m:[58,58,55],x:Object.fromEntries(K.map(k=>[k,k===p?3:0])),f:[],q:[],seen:[],i:0,res:null,d:[0,0,0],log:[],c:CB.map(()=>14+Math.floor(Math.random()*13)),dc:[]};next()}
-function next(){
+function next(){chau();
  if(S.i>=LEN||S.m.some(v=>v<=0)){S.v='end';medir('imperio_final',{final:fin()[0],partido:P[S.p].l,partido_final:P[top()].l,caballero:CB[lider()][0],numero:S.i});return draw(1)}
  let id;
  if(S.m[0]<22&&!S.seen.includes('crisis'))id='crisis';
@@ -975,7 +1014,7 @@ function choose(n){
  S.dc=PO[S.e][n].map(([i,v])=>{const a=S.c[i];S.c[i]=suma(a,v);return[i,S.c[i]-a]}).filter(x=>x[1]);
  const now=top(),me=P[S.p],ys=G[o[1][0]]||P[k].y,y=pick(ys.filter(t=>!(S.u||[]).includes(t)).concat(ys.every(t=>(S.u||[]).includes(t))?ys:[]));
  let s=k===S.p?'Bien '+me.l+' lo tuyo. ':now!==old&&now!==S.p?'Confirmado: ya sos más '+P[now].l+' que '+me.l+'. ':now!==old&&now===S.p?'Volviste a casa. ':pick(['Apa, te estás yendo para el lado '+P[k].l+'. ','Ojo, que eso no fue muy '+me.l+'. ','En tu partido ya te sacaron del grupo de WhatsApp. ','¿Asumiste como '+me.l+' o entendimos mal? ']);
- S.res={n,k,s:s+(o[6]||y)};if(!o[6])(S.u=S.u||[]).push(y);S.log.push(o[0]);medir('imperio_decision',{suceso:E[S.e].t,respuesta:o[0].slice(0,99),numero:S.i});draw(1)}
+ S.res={n,k,s:s+(o[6]||y)};if(!o[6])(S.u=S.u||[]).push(y);S.log.push(o[0]);medir('imperio_decision',{suceso:E[S.e].t,respuesta:o[0].slice(0,99),numero:S.i});draw(1);aparece()}
 
 function fin(){const m=S.m,t=top(),me=P[S.p],z=m.findIndex(v=>v<=0);
  if(z===0)return['Rematan el trono en Marketplace','"Escucho ofertas, no permuto", publicó el rey. La caja del Imperio quedó en cero y el comprador debe retirar por el palacio.'];
